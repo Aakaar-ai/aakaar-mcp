@@ -59,9 +59,11 @@ You need an Aakaar account (there is a 14-day free trial) with your Amazon accou
 
 ### ChatGPT
 
-1. Turn on Developer mode under **Settings**, then **Security**.
-2. Go to **Plugins**, add a custom MCP server and click **Create MCP App**.
-3. Paste `https://mcp.aakaarai.com/mcp` into the **Connection** field and sign in to Aakaar.
+Aakaar AI is an official ChatGPT plugin, so you don't need the server URL or Developer mode.
+
+1. In ChatGPT, click **Plugins** in the left sidebar.
+2. Search for "Aakaar AI" and open it, or go straight to the [plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6af8fe1c26648191892c25d22bd6ab90).
+3. Click **Install plugin**, then sign in to Aakaar and connect your Amazon account when asked.
 
 ### Grok
 
