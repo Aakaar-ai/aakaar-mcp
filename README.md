@@ -59,13 +59,80 @@ You need an Aakaar account (there is a 14-day free trial) with your Amazon accou
 
 ### ChatGPT
 
-1. Turn on Developer mode under **Settings**, then **Security**.
-2. Go to **Plugins**, add a custom MCP server and click **Create MCP App**.
-3. Paste `https://mcp.aakaarai.com/mcp` into the **Connection** field and sign in to Aakaar.
+Aakaar AI is an official ChatGPT plugin, so you don't need the server URL or Developer mode.
+
+1. In ChatGPT, click **Plugins** in the left sidebar.
+2. Search for "Aakaar AI" and open it, or go straight to the [plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6af8fe1c26648191892c25d22bd6ab90).
+3. Click **Install plugin**, then sign in to Aakaar and connect your Amazon account when asked.
+
+### Grok
+
+1. Go to [grok.com/connectors](https://grok.com/connectors), click **New Connector** and select **Custom**.
+2. Paste `https://mcp.aakaarai.com/mcp` as the Server URL, enter a name such as "Aakaar AI" and click **Add Connector**.
+3. Finish signing in to Aakaar in the pop-up window.
+
+### Gemini
+
+Google currently limits custom apps to personal Google Accounts, users 18 or over in the US, and English. **History** must be on.
+
+1. On your computer, open [gemini.google.com](https://gemini.google.com) and go to **Settings**, then **Connected Apps**. If you don't see it, click **Personal Intelligence** first.
+2. Under **Custom apps**, paste `https://mcp.aakaarai.com/mcp` as the MCP server URL and click **Next**.
+3. Follow the on-screen instructions and sign in to Aakaar.
+
+### Microsoft 365 Copilot
+
+An admin adds the connector once for the organization.
+
+1. In the [Microsoft 365 admin center](https://admin.microsoft.com), go to **Copilot**, then **Connectors**, and create a new connector for an MCP server.
+2. Fill in the form and paste `https://mcp.aakaarai.com/mcp` as the server URL.
+3. Choose OAuth 2.0 with dynamic client registration (DCR), click **Authorize**, sign in to Aakaar and create the connector.
+4. In Microsoft 365 Copilot, each user connects Aakaar from their data sources and signs in.
+
+### Cursor
+
+1. Add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+
+   ```json
+   {
+     "mcpServers": {
+       "aakaar": {
+         "url": "https://mcp.aakaarai.com/mcp"
+       }
+     }
+   }
+   ```
+
+2. Save the file and restart Cursor.
+3. Open **Customize**, then **MCPs**, select Aakaar and sign in through your browser.
+
+### GitHub Copilot CLI
+
+```bash
+copilot mcp add --transport http aakaar https://mcp.aakaarai.com/mcp
+```
+
+Start `copilot` and sign in to Aakaar when prompted. If it doesn't prompt you, run `/mcp auth aakaar`.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http aakaar https://mcp.aakaarai.com/mcp
+```
+
+Start `claude`, run `/mcp`, select **aakaar** and sign in through your browser.
+
+### Codex
+
+```bash
+codex mcp add aakaar --url https://mcp.aakaarai.com/mcp
+codex mcp login aakaar
+```
+
+If the first command already opened the sign-in page, you can skip the second.
 
 ### Other MCP clients
 
-Any client that supports remote MCP over HTTP with OAuth can use the server URL above. Aakaar's site also lists setup for Grok (under Plugins) and Microsoft 365 Copilot (an admin adds it once in the Admin Center).
+Any client that supports remote MCP over HTTP with OAuth can use the server URL above, as long as Aakaar accepts its sign-in redirect address. Local (`localhost`) redirects are accepted. If sign-in fails with `invalid_redirect_uri`, email support@aakaarai.com.
 
 ## Privacy and security
 
